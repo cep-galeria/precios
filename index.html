@@ -1,27 +1,39 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Comercial Europea del Parquet — Precios</title>
+<title>Comercial Europea de Parquet — Stock y precios</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Georgia,serif;background:#171008;color:#f3e7d3}
-header{padding:40px 20px 24px;text-align:center;background:radial-gradient(ellipse at 50% -20%,#a97c50,#4a2f1a 55%,#241407);color:#ffeeda;border-bottom:3px solid #c99a5b}
-h1{margin:0;font-size:clamp(1.4rem,6vw,2.5rem)}header p{opacity:.85;font-style:italic}
-main{max-width:1150px;margin:auto;padding:18px}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#fff;color:#111}
+header{text-align:center;padding:56px 20px 40px;background:linear-gradient(160deg,#d9b36c,#c8a87e 45%,#a97c50);color:#fff}
+header .rule{width:60px;height:2px;background:#fff;margin:18px auto}
+h1{margin:0;font-family:Georgia,'Times New Roman',serif;font-weight:bold;text-transform:uppercase;letter-spacing:.04em;font-size:clamp(1.4rem,6vw,2.8rem);line-height:1.15}
+header p{font-family:Georgia,serif;font-style:italic;margin:0;font-size:clamp(.95rem,3vw,1.15rem)}
+nav{background:#f2f2f2;border-bottom:1px solid #ddd;text-align:center;padding:10px;font-size:13px;text-transform:uppercase;letter-spacing:.05em}
+nav a{color:#111;text-decoration:none;margin:0 10px;font-weight:bold}nav a:hover{text-decoration:underline}
+main{max-width:1150px;margin:auto;padding:22px 18px}
+h2{font-family:Georgia,serif;text-align:center;text-transform:uppercase;margin:6px 0 0}
+h2+.rule{width:60px;height:2px;background:#000;margin:12px auto 20px}
 .controls{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;position:relative}
-input,select{padding:12px 14px;border:1px solid #cbb79e;border-radius:10px;font-size:16px;background:#2a1c10;color:#f3e7d3}
-#q{flex:1;min-width:220px}
-#suggest{position:absolute;top:52px;left:0;right:0;background:#2a1c10;border:1px solid #6b4a2f;border-radius:10px;z-index:5;display:none;max-height:260px;overflow:auto}
-#suggest div{padding:10px 14px;cursor:pointer}#suggest div:hover{background:#3d2a18}
-label{display:flex;align-items:center;gap:6px;background:#2a1c10;border:1px solid #6b4a2f;border-radius:10px;padding:0 12px}
-.wrap{overflow-x:auto;background:#211609;border:1px solid #6b4a2f;box-shadow:0 18px 50px rgba(0,0,0,.45);border-radius:14px}
+input,select{padding:12px 14px;border:1px solid #ccc;border-radius:10px;font-size:16px;background:linear-gradient(135deg,#efeaf6,#d8cfe6);color:#333}
+#q{flex:1;min-width:220px;background:#fff}
+#suggest{position:absolute;top:52px;left:0;right:0;background:#fff;border:1px solid #ddd;border-radius:10px;z-index:5;display:none;max-height:260px;overflow:auto}
+#suggest div{padding:10px 14px;cursor:pointer}#suggest div:hover{background:#efeaf6}
+label{display:flex;align-items:center;gap:6px;background:linear-gradient(135deg,#efeaf6,#d8cfe6);border:1px solid #ccc;border-radius:10px;padding:0 12px;color:#333}
+.wrap{overflow-x:auto;border:1px solid #ddd}
 table{width:100%;border-collapse:collapse;min-width:760px}
-th,td{padding:11px 12px;text-align:left;border-bottom:1px solid #3d2a18;white-space:nowrap}
-th{background:#3a2614;color:#ffdfae;cursor:pointer;user-select:none}th:hover{background:#4a3018}
-td.num,th.num{text-align:right}.stock{font-weight:bold;color:#2e7d32}.low{color:#c62828}
-#status{color:#c8a87e;padding:10px 2px;font-style:italic}
-footer{text-align:center;padding:26px;color:#c8a87e;font-style:italic}
-tr:hover td{background:#2e1f10}h1{letter-spacing:.06em;text-transform:uppercase}header p{letter-spacing:.18em;text-transform:uppercase;font-size:13px}</style></head><body>
-<header><h1>Comercial Europea del Parquet</h1><p>Muestrario de parquets — stock y precios actualizados</p></header>
+th,td{padding:11px 12px;text-align:left;border-bottom:1px solid #eee;white-space:nowrap}
+th{background:#000;color:#fff;cursor:pointer;user-select:none;text-transform:uppercase;font-size:13px;letter-spacing:.04em}
+td.num,th.num{text-align:right}.stock{font-weight:bold;color:#5ba829}.low{color:#c62828}
+#status{color:#808080;padding:10px 2px;font-style:italic;font-family:Georgia,serif}
+tr:hover td{background:#f7f4fb}
+.contact{background:#e5e5e5;text-align:center;padding:34px 20px;margin-top:36px}
+.contact a{color:#000}
+footer{background:#000;color:#fff;text-align:center;padding:26px 20px;font-size:14px}
+footer a{color:#fff}
+</style></head><body>
+<header><h1>Comercial Europea de Parquet</h1><div class="rule"></div><p>Especialistas en pavimentos de madera</p></header>
+<nav><a href="https://www.europeadeparquet.com/">Inicio</a>·<a href="https://www.ofertasdeparquet.com/">Ofertas</a>·<a href="https://www.facebook.com/share/18qa4X9y5R/">Facebook</a></nav>
 <main>
+<h2>Stock y precios</h2><div class="rule"></div>
 <div class="controls">
 <input id="q" type="search" placeholder="Buscar madera…" autocomplete="off"><div id="suggest"></div>
 <select id="wood"><option value="">Todas las maderas</option></select>
@@ -31,7 +43,11 @@ tr:hover td{background:#2e1f10}h1{letter-spacing:.06em;text-transform:uppercase}
 <div id="status">Cargando catálogo…</div>
 <div class="wrap"><table><thead><tr id="head"></tr></thead><tbody id="body"></tbody></table></div>
 </main>
-<footer>Transporte por cuenta del comprador · Precios en euros · Medidas en mm</footer>
+<section class="contact"><h2>Contacto</h2><div class="rule"></div>
+<p>Rambla del Poblenou 77-79, 6º2ª · 08005 Barcelona</p>
+<p><a href="tel:+34616186231">616 186 231</a> · <a href="tel:+34933003922">93 300 39 22</a> · <a href="mailto:cep@grupbellet.com">cep@grupbellet.com</a></p>
+<p>Lunes a viernes · 09:00–20:00</p></section>
+<footer>Transporte por cuenta del comprador · Precios en euros · Medidas en mm<br><a href="https://www.europeadeparquet.com/">europeadeparquet.com</a> · <a href="https://www.ofertasdeparquet.com/">ofertasdeparquet.com</a></footer>
 <script>
 const CSV="https://docs.google.com/spreadsheets/d/1V2xjEj0JJ07Oa1yqy5GS2JN2dQ1uJfnv/export?format=csv";
 let items=[],sortKey="madera",sortDir=1;
