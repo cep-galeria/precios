@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CEP Galería — Precios</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Georgia,serif;background:#171008;color:#f3e7d3}
+header{padding:40px 20px 24px;text-align:center;background:radial-gradient(ellipse at 50% -20%,#a97c50,#4a2f1a 55%,#241407);color:#ffeeda;border-bottom:3px solid #c99a5b}
+h1{margin:0;font-size:clamp(32px,7vw,52px)}header p{opacity:.85;font-style:italic}
+main{max-width:1150px;margin:auto;padding:18px}
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;position:relative}
+input,select{padding:12px 14px;border:1px solid #cbb79e;border-radius:10px;font-size:16px;background:#2a1c10;color:#f3e7d3}
+#q{flex:1;min-width:220px}
+#suggest{position:absolute;top:52px;left:0;right:0;background:#2a1c10;border:1px solid #6b4a2f;border-radius:10px;z-index:5;display:none;max-height:260px;overflow:auto}
+#suggest div{padding:10px 14px;cursor:pointer}#suggest div:hover{background:#3d2a18}
+label{display:flex;align-items:center;gap:6px;background:#2a1c10;border:1px solid #6b4a2f;border-radius:10px;padding:0 12px}
+.wrap{overflow-x:auto;background:#211609;border:1px solid #6b4a2f;box-shadow:0 18px 50px rgba(0,0,0,.45);border-radius:14px}
+table{width:100%;border-collapse:collapse;min-width:760px}
+th,td{padding:11px 12px;text-align:left;border-bottom:1px solid #3d2a18;white-space:nowrap}
+th{background:#3a2614;color:#ffdfae;cursor:pointer;user-select:none}th:hover{background:#4a3018}
+td.num,th.num{text-align:right}.stock{font-weight:bold;color:#2e7d32}.low{color:#c62828}
+#status{color:#c8a87e;padding:10px 2px;font-style:italic}
+footer{text-align:center;padding:26px;color:#c8a87e;font-style:italic}
+tr:hover td{background:#2e1f10}h1{letter-spacing:.06em;text-transform:uppercase}header p{letter-spacing:.18em;text-transform:uppercase;font-size:13px}</style></head><body>
+<header><h1>CEP Galería</h1><p>Muestrario de parquets — stock y precios actualizados</p></header>
+<main>
+<div class="controls">
+<input id="q" type="search" placeholder="Buscar madera…" autocomplete="off"><div id="suggest"></div>
+<select id="wood"><option value="">Todas las maderas</option></select>
+<select id="thick"><option value="">Todo grosor</option></select>
+<label><input type="checkbox" id="instock"> Solo con stock</label>
+</div>
+<div id="status">Cargando catálogo…</div>
+<div class="wrap"><table><thead><tr id="head"></tr></thead><tbody id="body"></tbody></table></div>
+</main>
+<footer>Transporte por cuenta del comprador · Precios en euros · Medidas en mm</footer>
+<script>
+const CSV="https://docs.google.com/spreadsheets/d/1V2xjEj0JJ07Oa1yqy5GS2JN2dQ1uJfnv/export?format=csv";
+let items=[],sortKey="madera",sortDir=1;
+const cols=[["madera","Madera"],["largo","Largo"],["ancho","Ancho"],["grueso","Grueso"],["stock","Stock m²"],["partida","€ partida"],["picking","€ picking"]];
+function parseCSV(t){const rows=[];let r=[],c="",q=false;for(let i=0;i<t.length;i++){const ch=t[i];
+if(q){if(ch=='"'){if(t[i+1]=='"'){c+='"';i++}else q=false}else c+=ch}
+else if(ch=='"')q=true;else if(ch==','){r.push(c);c=""}
+else if(ch=='\n'){r.push(c);rows.push(r);r=[];c=""}else if(ch!='\r')c+=ch}
+if(c||r.length){r.push(c);rows.push(r)}return rows}
+const num=s=>{const n=parseFloat(String(s).replace(/\s/g,"").replace(/\.(?=\d{3})/g,"").replace(",","."));return isNaN(n)?0:n};
+const fmt=n=>n.toLocaleString("es-ES",{minimumFractionDigits:2,maximumFractionDigits:2});
+const $=id=>document.getElementById(id);
+function renderHead(){$("head").innerHTML=cols.map(([k,l])=>`<th class="${k=="madera"?"":"num"}" data-k="${k}">${l}${sortKey==k?(sortDir>0?" ▲":" ▼"):""}</th>`).join("");
+document.querySelectorAll("th").forEach(th=>th.onclick=()=>{const k=th.dataset.k;if(sortKey==k)sortDir*=-1;else{sortKey=k;sortDir=1}render()})}
+function render(){
+ const q=$("q").value.toLowerCase(),w=$("wood").value,t=$("thick").value,ins=$("instock").checked;
+ let list=items.filter(x=>(!q||x.madera.toLowerCase().includes(q))&&(!w||x.madera==w)&&(!t||x.grueso==t)&&(!ins||x.stock>0));
+ list.sort((a,b)=>{const A=a[sortKey],B=b[sortKey];return (typeof A=="string"?A.localeCompare(B):A-B)*sortDir});
+ $("body").innerHTML=list.map(x=>`<tr><td><b>${x.madera}</b></td><td class="num">${x.largo}</td><td class="num">${x.ancho}</td><td class="num">${x.grueso}</td>
+ <td class="num stock ${x.stock<20?"low":""}">${x.stock>0?fmt(x.stock):"Agotado"}</td>
+ <td class="num">${fmt(x.partida)} €</td><td class="num">${fmt(x.picking)} €</td></tr>`).join("")||'<tr><td colspan="7">Sin resultados.</td></tr>';
+ $("status").textContent=list.length+" referencias · pulsa una cabecera para ordenar · datos en vivo desde la hoja de stock";
+ renderHead();
+}
+function suggest(){
+ const q=$("q").value.toLowerCase(),box=$("suggest");
+ if(!q){box.style.display="none";return}
+ const names=[...new Set(items.map(x=>x.madera))].filter(n=>n.toLowerCase().includes(q));
+ box.innerHTML=names.map(n=>`<div>${n}</div>`).join("");
+ box.style.display=names.length?"block":"none";
+ box.querySelectorAll("div").forEach(d=>d.onclick=()=>{$("q").value=d.textContent;box.style.display="none";render()});
+}
+fetch(CSV).then(r=>r.text()).then(t=>{
+ items=parseCSV(t).slice(1).filter(r=>r[0]&&r[1]&&!r[0].startsWith("TRANSPORTE")).map(r=>({
+  madera:r[0].trim(),largo:num(r[1]),ancho:num(r[2]),grueso:num(r[3]),stock:num(r[4]),partida:num(r[5]),picking:num(r[6])}));
+ [...new Set(items.map(x=>x.madera))].sort().forEach(n=>$("wood").innerHTML+=`<option>${n}</option>`);
+ [...new Set(items.map(x=>x.grueso))].sort((a,b)=>a-b).forEach(n=>$("thick").innerHTML+=`<option value="${n}">${n} mm</option>`);
+ render();
+}).catch(()=>$("status").textContent="No se pudo cargar el catálogo.");
+$("q").oninput=()=>{suggest();render()};$("wood").onchange=render;$("thick").onchange=render;$("instock").onchange=render;
+document.addEventListener("click",e=>{if(e.target.id!="q")$("suggest").style.display="none"});
+</script></body></html>
