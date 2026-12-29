@@ -57,8 +57,8 @@ if(q){if(ch=='"'){if(t[i+1]=='"'){c+='"';i++}else q=false}else c+=ch}
 else if(ch=='"')q=true;else if(ch==','){r.push(c);c=""}
 else if(ch=='\n'){r.push(c);rows.push(r);r=[];c=""}else if(ch!='\r')c+=ch}
 if(c||r.length){r.push(c);rows.push(r)}return rows}
-const num=s=>{const n=parseFloat(String(s).replace(/\s/g,"").replace(/\.(?=\d{3})/g,"").replace(",","."));return isNaN(n)?0:n};
-const fmt=n=>n.toLocaleString("es-ES",{minimumFractionDigits:2,maximumFractionDigits:2});
+const num=s=>{let v=String(s).replace(/[\s€]/g,"");if(v.includes(",")&&v.includes(".")){if(v.lastIndexOf(",")>v.lastIndexOf(".")){v=v.replace(/\./g,"").replace(",",".")}else{v=v.replace(/,/g,"")}}else if(v.includes(",")){v=v.replace(",",".")}const n=parseFloat(v);return isNaN(n)?0:n};
+const fmt=n=>n.toLocaleString("es-ES",{minimumFractionDigits:2,maximumFractionDigits:2,useGrouping:true});
 const $=id=>document.getElementById(id);
 function renderHead(){$("head").innerHTML=cols.map(([k,l])=>`<th class="${k=="madera"?"":"num"}" data-k="${k}">${l}${sortKey==k?(sortDir>0?" ▲":" ▼"):""}</th>`).join("");
 document.querySelectorAll("th").forEach(th=>th.onclick=()=>{const k=th.dataset.k;if(sortKey==k)sortDir*=-1;else{sortKey=k;sortDir=1}render()})}
